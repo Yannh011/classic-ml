@@ -1,0 +1,81 @@
+# all — все семь моделей; для одной модели укажи её ключ из models.
+model: all
+
+validation:
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+
+# Параметры из ноутбуков. Семейные признаки оставлены там, где они улучшили CV.
+models:
+  logistic_regression:
+    use_family_features: false
+    scale_numeric: true
+    params:
+      max_iter: 1000
+
+  knn:
+    use_family_features: false
+    scale_numeric: true
+    params:
+      n_neighbors: 11
+      metric: manhattan
+      weights: uniform
+
+  decision_tree:
+    use_family_features: false
+    scale_numeric: false
+    params:
+      max_depth: 10
+      min_samples_split: 10
+      min_samples_leaf: 1
+      criterion: gini
+      random_state: 42
+
+  random_forest:
+    use_family_features: true
+    scale_numeric: false
+    params:
+      n_estimators: 200
+      max_depth: 10
+      max_features: 0.5
+      min_samples_leaf: 1
+      random_state: 42
+      n_jobs: 1
+
+  gradient_boosting:
+    use_family_features: true
+    scale_numeric: false
+    params:
+      n_estimators: 100
+      learning_rate: 0.1
+      max_depth: 3
+      random_state: 42
+
+  catboost:
+    use_family_features: false
+    # CatBoost использует собственную обработку категорий и числовых пропусков.
+    params:
+      iterations: 300
+      depth: 4
+      learning_rate: 0.1
+      loss_function: Logloss
+      random_seed: 42
+      cat_features: [Sex, Embarked]
+      verbose: false
+      allow_writing_files: false
+      thread_count: 1
+
+  mlp:
+    use_family_features: false
+    scale_numeric: true
+    params:
+      hidden_layer_sizes: [32, 16]
+      activation: relu
+      solver: adam
+      alpha: 0.01
+      learning_rate_init: 0.005
+      max_iter: 500
+      early_stopping: true
+      n_iter_no_change: 20
+      random_state: 42

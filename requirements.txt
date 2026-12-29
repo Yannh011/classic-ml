@@ -1,0 +1,14 @@
+# Titanic и House Prices
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+PyYAML==6.0.3
+catboost==1.2.10
+
+# Дополнительные бустинги House Prices
+lightgbm==4.7.0
+xgboost==3.5.0
+
+# Ноутбуки
+matplotlib==3.10.9
+ipykernel==7.4.0
